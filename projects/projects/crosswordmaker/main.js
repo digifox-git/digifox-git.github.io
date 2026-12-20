@@ -1,9 +1,27 @@
-// Make cells colorable?? In play and in create mode
-// Add all directions for words
+// Make cells colorable In play and in create mode?? Happy pride
+// Add all directions for words? Funny but might upset crossword-heads
+// For some reason I made down move on the X axis and across on Y internally. WHY???? Fix this please
 
 let selectedCell
 let selectedCoordinates = []
 let typeDirection = "across"
+
+// PREFERENCES
+const TOGGLE_TRANS_BUTTON = document.getElementById("toggle-trans-button")
+let isCellsTransprent = true
+
+function set_cells_solid(boolean) {
+    let transparency = 1
+    if (boolean) transparency = 0.5
+
+    console.log(`Setting cell transparency to ${transparency}`)
+
+    let cells = document.querySelectorAll(".cell")
+    cells.forEach(cell => {
+        cell.style.setProperty("background-color", `rgba(230, 230, 230, ${transparency})`)
+    })
+}
+//
 
 export function build_table(tableSize) {
     let size = tableSize
@@ -138,7 +156,7 @@ export function build_table(tableSize) {
                         }
 
                         if (typeDirection == "down") {
-                            select_cell(selectedCoordinates[0] - 1, selectedCoordinates[1])
+                            select_cell(selectedCoordinates[0] + 1, selectedCoordinates[1])
                         }
                     }
                 }
@@ -360,6 +378,12 @@ document.addEventListener("DOMContentLoaded", () => {
     //         refresh_cells()
     //     }
     // })
+
+    TOGGLE_TRANS_BUTTON.addEventListener("click", () => {
+        isCellsTransprent = !isCellsTransprent
+        console.log(isCellsTransprent)
+        set_cells_solid(isCellsTransprent)
+    })
 
     let propertyIdentifierLeft = document.getElementById("cell-identifier-left")
     let directionInputLeft = document.getElementById("hint-direction-left")
