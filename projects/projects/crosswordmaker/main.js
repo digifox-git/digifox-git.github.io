@@ -5,7 +5,7 @@ let selectedCell
 let selectedCoordinates = []
 let typeDirection = "across"
 
-function build_table(tableSize) {
+export function build_table(tableSize) {
     let size = tableSize
     let contentDiv = document.getElementById("content")
     let crosswordMaker = document.getElementById("maker")
@@ -156,7 +156,7 @@ function toggle_properties(boolean) {
     else properties.style.display = "none"
 }
 
-function set_identifier(identifier, direction) {
+export function set_identifier(identifier, direction) {
     let cells = document.querySelectorAll(".cell")
     
     cells.forEach(element => {
@@ -178,7 +178,7 @@ function set_identifier(identifier, direction) {
 }
 
 // Sets attribute of seleted cell
-function set_attribute(attribute, value) {
+export function set_attribute(attribute, value) {
     let cells = document.querySelectorAll(".cell")
     cells.forEach(element => {
         if (element == selectedCell) {
@@ -188,7 +188,7 @@ function set_attribute(attribute, value) {
     refresh_cells()
 }
 
-function refresh_cells() {
+export function refresh_cells() {
     let cells = document.querySelectorAll(".cell")
     
     cells.forEach(element => {
@@ -223,7 +223,7 @@ function refresh_cells() {
     })
 }
 
-function refresh_words() {
+export function refresh_words() {
 
     let words = document.getElementById("words")
     words.innerHTML = ""
@@ -273,7 +273,7 @@ function refresh_words() {
     })
 }
 
-function toggle_block(cell) {
+export function toggle_block(cell) {
     if (cell.classList.contains("block")) {
         cell.classList.remove("block")
     } else {
@@ -286,7 +286,7 @@ function remove_block(cell) {
     cell.classList.remove("block")
 }
 
-function select_cell(x, y) {
+export function select_cell(x, y) {
     console.log(`Selecting cell (${x}, ${y})`)
     let row = document.querySelector(`[row="${x}"]`)
     let cells = row.childNodes
@@ -338,7 +338,7 @@ function toggle_direction() {
     }
 }
 
-function set_div_display(id, displayType) {
+export function set_div_display(id, displayType) {
     let div = document.getElementById(id)
     div.style.display = displayType
 }

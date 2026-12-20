@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="crosswordFavicon.ico">
     <link href="style.css" rel="stylesheet" type="text/css">
-    <script src="main.js"></script>
+    <script src="main.js" type="module"></script>
 
     <script type="importmap">
         {
@@ -22,26 +22,33 @@
     <div id="content">
         <div id="workspace">
             <div id="crossword-settings">
-                <p>Crossword Settings</p>
+                <p class="header">Crossword Settings</p>
                 <div class="option">
                     <p>Title</p>
                     <input id="title" type="text" value="My Crossword" placeholder="Enter Title" maxlength=""></input>
                     <p>Publishing Options</p>
-                    <button id="export-button">Download or Print Crossword</button>
-                    <button id="key-button">Download or Print Answer Key</button>
+                    <div class="dual-buttons">
+                        <button id="save-button">Save</button>
+                        <button id="load-button">Load</button>
+                    </div>
+                    <div class="dual-buttons">
+                        <button id="blank-export-button">Export Blank</button>
+                        <button id="key-export-button">Export Key</button>
+                    </div>
+                    <input style="display: none;" type="file" id="load-input" accept=".dpf"/>
                 </div>
-                <p>Words</p>
+                <p class="header">Words</p>
                 <div class="option" id="word-list">
                     <!-- <p class="info">None yet! Give a cell an identifier to mark a new word.</p> -->
                     <div id="words">
                     </div>
                 </div>
-                <p style="text-align: center; margin: 0;">Controls:<br>Left Click/Arrow Keys: Select Cell<br>Right Click/Enter: Change Direction<br>Double Click/Control: Black out Cell</p>
+                <p style="text-align: center; margin: 0;">Left Click/Arrow Keys: Select Cell<br>Right Click/Enter: Change Direction<br>Double Click/Control: Black out Cell</p>
             </div>
             <table id="maker"></table>
             <div id="properties">
                 <div id="properties-content">
-                    <p>Cell Properties</p>
+                    <p class="header">Cell Properties</p>
                     <div class="option" id="option-hint-left">
                         <p>Left Identifier</p>
                         <input id="cell-identifier-left" type="text" minLength="0" maxLength="2" placeholder="1, 2, 3, etc... Could be letters, too!">

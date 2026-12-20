@@ -1,3 +1,5 @@
+import { set_attribute, set_div_display, set_identifier, toggle_block, refresh_cells, refresh_words, select_cell, build_table } from "./main.js"
+
 // Duplicate idenfitiers on the same direction causes issues when exporting
 // Too many hints cause bad formatting. Maybe make every hint an independent div? So
     // hints in either down or across can keep going onto a second page without bringing
@@ -352,10 +354,149 @@ async function build_key(tableSize) {
     window.print()
 }
 
+function save_file(data, filename) {
+    let file = new Blob([data], {type: ""})
+
+    let link = document.createElement("a")
+    link.href = URL.createObjectURL(file)
+    link.download = `${filename}.dpf`
+    document.body.appendChild(link)
+    link.click()
+
+    setTimeout(function() {
+        document.body.removeChild(link)
+        window.URL.revokeObjectURL(file)
+    }, 0)
+}
+
+function save_crossword() {
+    let savedJSON = {}
+    savedJSON["cells"] = {}
+    const CELLS = maker.querySelectorAll(".cell")
+    const TITLE = document.getElementById("title").value
+
+    savedJSON["title"] = TITLE
+    savedJSON["type"] = "crossword"
+
+    CELLS.forEach(cell => {
+        let x = cell.getAttribute("x")
+        let y = cell.getAttribute("y")
+
+        let character = cell.querySelector(".character").innerText
+        if (/\s/.test(character) == true) {
+            character = " "
+        }
+
+        if (!savedJSON["cells"][y]) savedJSON["cells"][y] = {}
+        savedJSON["cells"][y][x] = {}
+        savedJSON["cells"][y][x]["value"] = character
+
+        if (cell.getAttribute("identifier-left")) {
+            let identifier = cell.getAttribute("identifier-left")
+            let direction = cell.getAttribute("hint-direction-left")
+            let hint = cell.getAttribute("hint-left")
+
+            savedJSON["cells"][y][x]["left"] = {
+                "id": identifier,
+                "hint": hint,
+                "direction": direction
+                
+            }
+        }
+        if (cell.getAttribute("identifier-right")) {
+            let identifier = cell.getAttribute("identifier-right")
+            let direction = cell.getAttribute("hint-direction-right")
+            let hint = cell.getAttribute("hint-right")
+
+            savedJSON["cells"][y][x]["right"] = {
+                "id": identifier,
+                "hint": hint,
+                "direction": direction
+            }
+        } 
+
+        if (cell.classList.contains("block")) savedJSON["cells"][y][x]["isBlock"] = true
+        else savedJSON["cells"][y][x]["isBlock"] = false
+    })
+
+    const STRINGY_CROSSWORD = JSON.stringify(savedJSON, null, 2)
+
+    save_file(STRINGY_CROSSWORD, TITLE)
+}
+
+function load_file() {
+    const LOADER = document.getElementById("load-input")
+    
+    LOADER.click()
+
+    LOADER.addEventListener("change", function(event) {
+        let file = event.currentTarget.files[0]
+        if (!file) return;
+        console.log("Loaded file!")
+
+        const READER = new FileReader();
+        READER.onload = () => {
+
+            console.log("File reader loaded!")
+
+            let loadedData = JSON.parse(READER.result)
+            console.log(loadedData)
+            load_crossword(loadedData)
+
+        }
+
+        READER.readAsText(file)
+    }, {once: true})
+}
+
+function load_crossword(loadedJSON) {
+    build_table(15)
+    let maker = document.getElementById("maker")
+    let cells = loadedJSON["cells"]
+
+    for (let i = 0; i < Object.keys(cells).length; i++) {
+        console.log(`Row ${i}`)
+        for (let j = 0; j < Object.keys(cells[i]).length; j++ ) {
+            let cell = cells[i][j]
+            let tableCell = maker.querySelector(`[x="${j}"][y="${i}"]`)
+            console.log(tableCell)
+            console.log(`Column ${j}`)
+            if (cell["value"]) tableCell.querySelector(".character").innerText = cell["value"]
+            if (cell["left"]) {
+                tableCell.setAttribute("identifier-left", cell["left"]["id"])
+                tableCell.setAttribute("hint-direction-left", cell["left"]["direction"])
+                tableCell.setAttribute("hint-left", cell["left"]["hint"])
+                if (cell["value"]) tableCell.querySelector(".identifier-left").innerText = cell["left"]["id"]
+            }
+            if (cell["right"]) {
+                tableCell.setAttribute("identifier-right", cell["right"]["id"])
+                tableCell.setAttribute("hint-direction-right", cell["right"]["direction"])
+                tableCell.setAttribute("hint-right", cell["right"]["hint"])
+                if (cell["value"]) tableCell.querySelector(".identifier-right").innerText = cell["right"]["id"]
+            }
+            if (cell["isBlock"] == true) toggle_block(tableCell)
+        }
+    }
+
+    refresh_cells()
+    refresh_words()
+    select_cell(0, 0)
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-    let exportButton = document.getElementById("export-button")
-    let keyButton = document.getElementById("key-button")
+    let saveButton = document.getElementById("save-button")
+    let loadButton = document.getElementById("load-button")
+    let exportButton = document.getElementById("blank-export-button")
+    let keyButton = document.getElementById("key-export-button")
     let exportDiv = document.getElementById("export")
+
+    saveButton.addEventListener("click", async () => {
+        save_crossword()
+    })
+
+    loadButton.addEventListener("click", async () => {
+        load_file()
+    })
 
     exportButton.addEventListener("click", async () => {
         exportDiv.style.display = "block"
