@@ -19,6 +19,9 @@ function set_cells_solid(boolean) {
     let cells = document.querySelectorAll(".cell")
     cells.forEach(cell => {
         cell.style.setProperty("background-color", `rgba(230, 230, 230, ${transparency})`)
+    })
+}
+//
 
 export function build_table(tableSize) {
     let size = tableSize
