@@ -1,0 +1,10 @@
+main, body {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    width: 100%;
+    box-sizing: border-box;
+    background-image: url(/assets/images/mainframe.gif);
+}

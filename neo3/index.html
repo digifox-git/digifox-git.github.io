@@ -15,6 +15,20 @@
             <div id="popup-text">
                 <p></p>
             </div>
+            <div id="popup-confirm" class="popup-button">
+                <img class="popup-button-background" src="/assets/svg/WideButton.svg">
+                <p class="popup-button-text">I Understand</p>
+            </div>
+            <div id="popup-options">
+                <div id="popup-option-a" class="popup-button">
+                    <img class="popup-button-background" src="/assets/svg/ShortButton.svg">
+                    <p class="popup-button-text">Yes</p>
+                </div>
+                <div id="popup-option-b" class="popup-button">
+                    <img class="popup-button-background" src="/assets/svg/ShortButton.svg">
+                    <p class="popup-button-text">No</p>
+                </div>
+            </div>
         </div>
     </div>
     <div id="main">
@@ -23,27 +37,27 @@
                 <div id="sidebar-content" class="vbox absolute">
                     <img id="banner" src="/assets/svg/Banner.svg">
                     <div id="sidebar-button-vbox" class="vbox">
-                        <div class="sidebar-button">
+                        <div id="home" class="sidebar-button">
                             <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
                             <p class="absolute sidebar-button-text">Home</p>
                         </div>
-                        <div class="sidebar-button">
+                        <div id="projects" class="sidebar-button">
                             <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
                             <p class="absolute sidebar-button-text">Projects</p>
                         </div>
-                        <div class="sidebar-button">
+                        <div id="coolpages" class="sidebar-button">
                             <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
                             <p class="absolute sidebar-button-text">Cool Pages</p>
                         </div>
-                        <div class="sidebar-button">
+                        <div id="guestbook" class="sidebar-button">
                             <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
                             <p class="absolute sidebar-button-text">Guestbook</p>
                         </div>
-                        <div class="sidebar-button">
+                        <div id="archive" class="sidebar-button">
                             <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
                             <p class="absolute sidebar-button-text">Archive</p>
                         </div>
-                        <div class="sidebar-button">
+                        <div id="yourstuff" class="sidebar-button">
                             <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
                             <p class="absolute sidebar-button-text">Your Stuff</p>
                         </div>
@@ -57,10 +71,11 @@
             </div>
             <div id="content-area" class="vbox">
                 <div id="topbar">
-                    <p id="topbar-name">Home</p>
+                    <p id="topbar-fading-name">Home</p>
+                    <p id="topbar-name" class="animation-title-slide-in"></p>
                 </div>
                 <div id="content">
-                    <iframe id="content-iframe" src="/projects/projects/crosswordmaker/"></iframe>
+                    <iframe id="content-iframe"></iframe>
                 </div>
             </div>
         </div>

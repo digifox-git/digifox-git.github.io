@@ -14,15 +14,15 @@
 </mask>
 <path d="M-72.9186 -18H333.665C336.296 402.956 340.157 650.555 333.665 1108H-72.9186V-18Z" stroke-width="30" stroke="white" mask="url(#stroke0_45_6)"/>
 </g>
-<g opacity="0.25" filter="url(#filter1_f_45_6)">
-<mask id="stroke1_45_6" fill="white">
-<path d="M-64.9114 -12L338.592 -3C340.367 419.809 342.483 662.658 338.592 1102L-64.9114 1093V-12Z"/>
-</mask>
-<path d="M-64.9114 -12L338.592 -3C340.367 419.809 342.483 662.658 338.592 1102L-64.9114 1093V-12Z" stroke-width="30" stroke="#D3C9FF" mask="url(#stroke1_45_6)"/>
-</g>
 <path opacity="0.5" d="M-135.197 366C-54.3653 463.028 100.329 803.36 319.732 704.427C539.134 605.494 294.348 1532 294.348 1532H-100.992L-135.197 366Z" fill="url(#paint2_linear_45_6)" fill-opacity="0.5"/>
 <path opacity="0.5" d="M-83.5948 373C-6.75561 510.908 118.449 886.783 335.201 718.888C551.952 550.993 335.201 1539 335.201 1539H-50.246L-83.5948 373Z" fill="url(#paint3_linear_45_6)"/>
 <ellipse cx="114.232" cy="-170.5" rx="752.232" ry="537.5" fill="url(#paint4_radial_45_6)"/>
+<g opacity="0.25" filter="url(#filter1_f_45_6)">
+<mask id="stroke1_45_6" fill="white">
+<path d="M-65 -12L361.679 -3C363.557 419.809 365.794 662.658 361.679 1102L-65 1093V-12Z"/>
+</mask>
+<path d="M-65 -12L361.679 -3C363.557 419.809 365.794 662.658 361.679 1102L-65 1093V-12Z" stroke-width="30" stroke="#A686FF" mask="url(#stroke1_45_6)"/>
+</g>
 <rect x="-60.1836" y="-20.5" width="392.684" height="1102" stroke-width="3" stroke="#4E0DFF"/>
 </g>
 <defs>
@@ -37,10 +37,10 @@
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feGaussianBlur stdDeviation="7.5" result="effect1_foregroundBlur_45_6"/>
 </filter>
-<filter id="filter1_f_45_6" x="-79.9114" y="-27" width="435.698" height="1144" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter1_f_45_6" x="-95" y="-42" width="489" height="1174" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="7.5" result="effect1_foregroundBlur_45_6"/>
+<feGaussianBlur stdDeviation="15" result="effect1_foregroundBlur_45_6"/>
 </filter>
 <linearGradient id="paint0_linear_45_6" x1="136.158" y1="-19" x2="136.158" y2="1080" gradientUnits="userSpaceOnUse">
 <stop stop-color="#460FDB"/>

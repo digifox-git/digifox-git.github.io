@@ -1,0 +1,59 @@
+:root {
+    --news-lines-color: #616161;
+    --news-lines-height: 36px;
+}
+
+main, body {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 1%;
+    background-image: url(/assets/svg/BackgroundSimple.svg);
+}
+
+.news-block {
+    border: 0.35vh solid #616161;
+    border-radius: 2vw;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0.2%;
+    filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0.5));
+    background-color: white;
+    animation: fade-shrink-in 0.35s 0.05s forwards;
+    opacity: 0;
+}
+
+.news-inner {
+    width: 100%;
+    height: 100%;
+    border: 0.25vh solid #b6b6b6;
+    border-radius: 1.7vw;
+    padding: 2%;
+    box-sizing: border-box;
+    p {
+        height: 100%;
+        margin: 0;
+        font-size: 3vh;
+        color: #383838;
+        font-family: serif;
+        background: #000000;
+        line-height: var(--news-lines-height);
+        background: repeating-linear-gradient(to bottom, transparent 0px, transparent calc(var(--news-lines-height) - 2px), var(--news-lines-color) calc(var(--news-lines-height) - 1px), var(--news-lines-color) var(--news-lines-height))
+    }
+}
+@keyframes fade-shrink-in {
+    0% {
+        transform: rotateX(100deg);
+        opacity: 0;
+    }
+    100% {
+        transform: rotateX(0deg);
+        opacity: 1;
+    }
+}
