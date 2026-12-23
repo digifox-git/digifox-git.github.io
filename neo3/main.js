@@ -97,5 +97,4 @@ document.addEventListener("DOMContentLoaded", () => {
     // ---------- //
 
     switch_pages("home")
-    set_title("Home")
 })
