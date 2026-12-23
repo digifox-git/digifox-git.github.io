@@ -1,27 +1,19 @@
-<svg width="3998" height="60" viewBox="0 0 3998 60" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<mask id="mask0_45_3" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="3998" height="60">
-<mask id="path-1-inside-1_45_3" fill="white">
-<path d="M0 0H3998V60H0V0Z"/>
+<svg width="500" height="40" viewBox="0 0 500 40" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<mask id="mask0_159_2" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="40">
+<path d="M0 0H500V40H0V0Z" fill="white"/>
+<path d="M0 0H500V40H0V0Z" fill="url(#pattern0_159_2)" fill-opacity="0.1"/>
 </mask>
-<path d="M0 0H3998V60H0V0Z" fill="white"/>
-<path d="M0 0H3998V60H0V0Z" fill="url(#pattern0_45_3)" fill-opacity="0.1"/>
-<path d="M3998 60V57H0V60V63H3998V60Z" fill="#616161" mask="url(#path-1-inside-1_45_3)"/>
-</mask>
-<g mask="url(#mask0_45_3)">
-<mask id="path-3-inside-2_45_3" fill="white">
-<path d="M0 0H3998V60H0V0Z"/>
-</mask>
-<path d="M0 0H3998V60H0V0Z" fill="white"/>
-<path d="M0 0H3998V60H0V0Z" fill="url(#pattern1_45_3)" fill-opacity="0.1"/>
-<path d="M3998 60V57H0V60V63H3998V60Z" fill="#616161" mask="url(#path-3-inside-2_45_3)"/>
+<g mask="url(#mask0_159_2)">
+<path d="M0 0H500V40H0V0Z" fill="white"/>
+<path d="M0 0H500V40H0V0Z" fill="url(#pattern1_159_2)" fill-opacity="0.1"/>
 </g>
 <defs>
-<pattern id="pattern0_45_3" patternContentUnits="objectBoundingBox" width="0.0016008" height="0.106667">
-<use xlink:href="#image0_45_3" transform="scale(0.00010005 0.00666667)"/>
+<pattern id="pattern0_159_2" patternContentUnits="objectBoundingBox" width="0.0128" height="0.16">
+<use xlink:href="#image0_159_2" transform="scale(0.0008 0.01)"/>
 </pattern>
-<pattern id="pattern1_45_3" patternContentUnits="objectBoundingBox" width="0.0016008" height="0.106667">
-<use xlink:href="#image0_45_3" transform="scale(0.00010005 0.00666667)"/>
+<pattern id="pattern1_159_2" patternContentUnits="objectBoundingBox" width="0.0128" height="0.16">
+<use xlink:href="#image0_159_2" transform="scale(0.0008 0.01)"/>
 </pattern>
-<image id="image0_45_3" width="16" height="16" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsEAAA7BAbiRa+0AAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuMTITAUd0AAAAuGVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABEAAABaAAAAaYcEAAEAAABsAAAAAAAAANl2AQDoAwAA2XYBAOgDAABQYWludC5ORVQgNS4xLjEyAAADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAACGuzBWtNQBsAAAACJJREFUOE9jYBgFAw8YGRgY/qMLkgKY0AVIBQNvwCgYDAAAlmIBB159gmYAAAAASUVORK5CYII="/>
+<image id="image0_159_2" width="16" height="16" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsEAAA7BAbiRa+0AAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuMTITAUd0AAAAuGVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABEAAABaAAAAaYcEAAEAAABsAAAAAAAAANl2AQDoAwAA2XYBAOgDAABQYWludC5ORVQgNS4xLjEyAAADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAACGuzBWtNQBsAAAACJJREFUOE9jYBgFAw8YGRgY/qMLkgKY0AVIBQNvwCgYDAAAlmIBB159gmYAAAAASUVORK5CYII="/>
 </defs>
 </svg>

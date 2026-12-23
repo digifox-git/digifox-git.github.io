@@ -18,17 +18,49 @@
         </div>
     </div>
     <div id="main">
-        <div id="vbox">
+        <div class="hbox hidden-overflow">
             <div id="sidebar">
-                <img src="/assets/svg/Sidebar.svg">
+                <div id="sidebar-content" class="vbox absolute">
+                    <img id="banner" src="/assets/svg/Banner.svg">
+                    <div id="sidebar-button-vbox" class="vbox">
+                        <div class="sidebar-button">
+                            <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
+                            <p class="absolute sidebar-button-text">Home</p>
+                        </div>
+                        <div class="sidebar-button">
+                            <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
+                            <p class="absolute sidebar-button-text">Projects</p>
+                        </div>
+                        <div class="sidebar-button">
+                            <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
+                            <p class="absolute sidebar-button-text">Cool Pages</p>
+                        </div>
+                        <div class="sidebar-button">
+                            <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
+                            <p class="absolute sidebar-button-text">Guestbook</p>
+                        </div>
+                        <div class="sidebar-button">
+                            <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
+                            <p class="absolute sidebar-button-text">Archive</p>
+                        </div>
+                        <div class="sidebar-button">
+                            <img class="sidebar-button-image" src="/assets/svg/SidebarButton.svg">
+                            <p class="absolute sidebar-button-text">Your Stuff</p>
+                        </div>
+                    </div>
+                    <div class="circle-button absolute" id="settings">
+                        <img id="settings-background" class="relative circle-background" src="/assets/svg/CircleButton.svg">
+                        <img id="settings-icon" class="absolute circle-icon" src="/assets/svg/WrenchIcon.svg">
+                    </div>
+                </div>
+                <img id="sidebar-background" src="/assets/svg/Sidebar.svg">
             </div>
-            <div id="hbox">
+            <div id="content-area" class="vbox">
                 <div id="topbar">
-                    <img  src="/assets/svg/Topbar.svg">
                     <p id="topbar-name">Home</p>
                 </div>
                 <div id="content">
-
+                    <iframe id="content-iframe" src="/projects/projects/crosswordmaker/"></iframe>
                 </div>
             </div>
         </div>
