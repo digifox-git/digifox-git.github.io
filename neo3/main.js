@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // FUNCTIONS //
 
     function create_popup(text, buttonType, optionAName="A", optionACallback, optionBName="B", optionBCallback) {
+        console.log("Creating a popup!")
         const popup = document.getElementById("popup")
 
         const popupText = document.getElementById("popup-text")
@@ -51,17 +52,17 @@ document.addEventListener("DOMContentLoaded", () => {
             break
         }
 
-        add_animation("popup", "popup-in", 0.45, 0)
-        add_animation("popup-content", "popup-fall", 0.45, 0)
+        add_animation("popup", "popup-in", 0.45, 0, "ease")
+        add_animation("popup-content", "popup-fall", 0.45, 0, "ease")
     }
 
     function close_popup() {
-        add_animation("popup", "popup-out", 0.45, 0)
-        add_animation("popup-content", "popup-rise", 0.45, 0)
+        add_animation("popup", "popup-out", 0.45, 0, "ease")
+        add_animation("popup-content", "popup-rise", 0.45, 0, "ease")
     }
 
-    function add_animation(elementID, animationName, length, delay) {
-        document.getElementById(elementID).style.animation = `${animationName} ${length}s ${delay}s forwards`;
+    function add_animation(elementID, animationName, length, delay, easing) {
+        document.getElementById(elementID).style.animation = `${animationName} ${length}s ${delay}s ${easing} forwards`;
     }
 
     function remove_animation(elementID) {
@@ -89,9 +90,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function switch_pages(name) {
+        remove_animation("content-iframe")
         console.log(`Switching to ${name} page`)
         iFrame.src = `./pages/${name}`
         currentPage = name
+        iFrame.addEventListener("load", () => {
+            add_animation("content-iframe", "bounce-in", 0.4, 0, "ease")
+        }, {once: true})
     }
 
     // ---------- //
