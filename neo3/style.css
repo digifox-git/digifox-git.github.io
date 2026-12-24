@@ -339,7 +339,7 @@ body, html {
 }
 
 .animation-title-slide-in {
-    animation: title-slide-in 0.55s 0s forwards;
+    animation: title-slide-in 0.65s 0s forwards;
 }
 
 @keyframes popup-grow {
