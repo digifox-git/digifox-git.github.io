@@ -90,12 +90,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function switch_pages(name) {
-        remove_animation("content-iframe")
+        add_animation("content-iframe", "fade-out", 0.15, 0, "ease")
         console.log(`Switching to ${name} page`)
-        iFrame.src = `./pages/${name}`
-        currentPage = name
+        iFrame.addEventListener("animationend", () => {
+            iFrame.src = `./pages/${name}`
+            currentPage = name
+        }, {once: true})
         iFrame.addEventListener("load", () => {
-            add_animation("content-iframe", "bounce-in", 0.4, 0, "ease")
+            add_animation("content-iframe", "fade-in", 0.25, 0, "ease")
         }, {once: true})
     }
 
