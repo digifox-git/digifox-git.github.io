@@ -108,6 +108,7 @@ body, html {
     padding: 0;
     transition: all 0.25s linear;
     margin: 0.1vh;
+    height: 6vh;
 }
 
 .sidebar-button:hover {
@@ -118,12 +119,16 @@ body, html {
     animation: sidebar-button-bounce 0.30s 0s forwards;
 }
 
+.sidebar-button:hover .sidebar-button-icon {
+    animation: sidebar-icon-pop 0.30s 0.1s forwards;
+}
+
 .sidebar-button-text {
     display: flex;
     align-items: center;
     margin: 0;
     top: 0;
-    left: 22.5%;
+    left: 24%;
     height: 95%;
     border: 0px solid rgb(255, 230, 0); 
     font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
@@ -139,14 +144,25 @@ body, html {
 
 #sidebar-button-vbox {
     width: 120%;
-    transform: translateX(-20%);
+    transform: translateX(-22%);
+    gap: 0.25vh;
 }
 
 .sidebar-button-image {
     transition: all 0.075s linear;
     filter: drop-shadow(-1px 3px 2px rgba(0, 0, 0, 0.5));
-    width: 100%;
+    height: 100%;
     
+}
+
+.sidebar-button-icon {
+    position: absolute;
+    left: 4.3vw;
+    top: 1vh;
+    height: 4vh;
+    filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0.5));
+    opacity: 0;
+    pointer-events: none;
 }
 
 .sidebar-button:active {
@@ -302,6 +318,11 @@ body, html {
     position: relative;
     transition: all 0.5s linear;
     user-select: none;
+    filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0.5));
+}
+
+.unselectable {
+    transform: scale(1.05);
 }
 
 .popup-button-background {
@@ -339,7 +360,30 @@ body, html {
 }
 
 .animation-title-slide-in {
-    animation: title-slide-in 0.65s 0s forwards;
+    animation: title-slide-in 0.55s 0s forwards;
+}
+
+#version {
+    position: absolute;
+    color: rgba(78, 13, 255, 0.5);
+    font-weight: bold;
+    font-size: 1.5vh;
+    margin: 0;
+    bottom: 0;
+    right: 1%;
+    transition: all 0.5s ease;
+}
+
+#version:hover {
+    position: absolute;
+    color: rgba(78, 13, 255, 1);
+    filter: drop-shadow(0px 0px 16px black);
+    font-weight: bold;
+    font-size: 3.5vh;
+    margin: 0;
+    bottom: 0;
+    right: 2%;
+    user-select: none;
 }
 
 @keyframes popup-grow {
@@ -448,13 +492,13 @@ body, html {
         transform: translateX(0vw);
     }
     30% {
-        transform: translateX(1.75vw);
+        transform: translateX(2.25vw);
     }
     60% {
-        transform: translateX(1.5vw);
+        transform: translateX(2vw);
     }
     100% {
-        transform: translateX(1.75vw);
+        transform: translateX(2.25vw);
     }
 
 }
@@ -522,5 +566,19 @@ body, html {
     } 
     100% {
         transform: translateY(0%);
+    }
+}
+
+@keyframes sidebar-icon-pop {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+    } 
+    100% {
+        transform: scale(1);
+        opacity: 1;
     }
 }
